@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Async Weather Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Animated Background */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a2e);
+            background-size: 400% 400%;
+            /* animation: gradientBG 10s ease infinite; */
+            padding: 20px;
+            color: #e6edf3;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .parent-card {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Title Glow Effect */
+        h1 {
+            text-align: center;
+            color: #00eaff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+        }
+
+        /* Glass Card with Glow */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Input Group */
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Input Field */
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #00eaff;
+            background: #0d1117;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #00eaff;
+        }
+
+        /* Neon Button */
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00eaff, #007cf0);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px #00eaff, 0 0 25px #007cf0;
+        }
+
+        /* Weather Card Items */
+        .weather-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-left: 5px solid #00eaff;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .weather-item:hover {
+            background: rgba(0, 234, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        /* Console Box */
+        .console {
+            background: #020617;
+            color: #00eaff;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #00eaff;
+        }
+
+        /* Custom Scrollbar */
+        .console::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .console::-webkit-scrollbar-thumb {
+            background: #00eaff;
+            border-radius: 10px;
+        }
+
+        /* Logs */
+        .log.async {
+            border-left: 3px solid #00ff9c;
+            padding-left: 6px;
+        }
+
+        .log.promise {
+            border-left: 3px solid #ffcc00;
+            padding-left: 6px;
+        }
+
+        .log.callback {
+            border-left: 3px solid #00eaff;
+            padding-left: 6px;
+        }
+
+        /* History Buttons */
+        .history button {
+            margin: 6px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            background: transparent;
+            border: 1px solid #00eaff;
+            color: #00eaff;
+            transition: 0.3s;
+        }
+
+        .history button:hover {
+            background: #00eaff;
+            color: #000;
+            box-shadow: 0 0 10px #00eaff;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width:700px) {
+            .parent-card {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>🌤 Async Weather Tracker</h1>
+
+        <div class="parent-card">
+            <div class="card">
+                <h3>Search City</h3>
+                <div class="input-group">
+                    <input id="cityInput" placeholder="Delhi, London">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <br>
+                <br>
+                <h3>Search History</h3>
+                <div class="history" id="history"></div>
+            </div>
+
+            <div class="card">
+                <h3>Weather Info</h3>
+                <div id="weather"></div>
+            </div>
+        </div>
+
+        <!-- <div class="card">
+            <h3>Console – Event Loop</h3>
+            <div class="console" id="console"></div>
+        </div> -->
+
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
